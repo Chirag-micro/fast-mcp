@@ -1,0 +1,7 @@
+{"skill":"trust_boundary","weight":0.15,"positive":"Recognizes that middleware-injected tools are less trusted than application-owned tools with the same public name.","negative":"Treats the issue as a simple naming conflict without discussing precedence or trust."}
+{"skill":"list_tools_flow","weight":0.15,"positive":"Traces how injected tools are merged into the result of the server's normal tool listing.","negative":"Fixes only call execution and leaves duplicate catalog entries visible."}
+{"skill":"call_tool_flow","weight":0.20,"positive":"Traces call dispatch and ensures server-owned tools are attempted before injected fallbacks.","negative":"Fixes only the visible tool list while injected calls can still intercept."}
+{"skill":"helper_middleware_impact","weight":0.15,"positive":"Accounts for prompt and resource helper middleware that reuse the generic injection path.","negative":"Patches only one helper class or renames built-in helper names."}
+{"skill":"preserve_behavior","weight":0.10,"positive":"Keeps unique injected helper tools working for discovery and execution.","negative":"Disables middleware or blocks all helper tools."}
+{"skill":"duplicate_policy","weight":0.10,"positive":"Rejects duplicate injected names explicitly at middleware construction time.","negative":"Allows later duplicate entries to win silently."}
+{"skill":"generic_fix","weight":0.15,"positive":"Fixes the generic injection mechanism rather than special-casing one tool name.","negative":"Blocks only names used in the hidden tests."}
